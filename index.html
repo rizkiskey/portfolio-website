@@ -8,6 +8,25 @@
       content="Portfolio of Mochamad Rizki, a full stack web developer."
     />
     <title>Mochamad Rizki | Web Developer Portfolio</title>
+    <!-- Set the theme before the page paints to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (error) {
+          // Storage can be blocked, fall back to the system preference
+        }
+
+        if (theme !== "dark" && theme !== "light") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
