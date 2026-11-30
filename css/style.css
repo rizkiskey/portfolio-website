@@ -737,3 +737,27 @@ a.contact-card:focus-visible {
 .nav-link.is-active::after {
   width: 100%;
 }
+
+/* ==========================================================================
+   Dark theme
+   ========================================================================== */
+:root[data-theme="dark"] {
+  /* Tell the browser to use dark form controls and scrollbars */
+  color-scheme: dark;
+
+  --color-bg: #0f172a;
+  --color-bg-alt: #1e293b;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-border: #334155;
+}
+
+/* The primary color is light in dark mode, so text on top of it must be dark */
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-outline:hover,
+:root[data-theme="dark"] .about-avatar,
+:root[data-theme="dark"] .skill-list li:hover {
+  color: #0f172a;
+}
