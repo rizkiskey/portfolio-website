@@ -761,3 +761,54 @@ a.contact-card:focus-visible {
 :root[data-theme="dark"] .skill-list li:hover {
   color: #0f172a;
 }
+
+/* ==========================================================================
+   Navbar actions and theme toggle
+   ========================================================================== */
+/* Push the menu and actions to the right, keep the logo on the left */
+.logo {
+  margin-right: auto;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 1.5rem;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  transition:
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+/* Hover effect: highlight and rotate slightly */
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: rotate(15deg);
+}
+
+/* Show the moon in light mode and the sun in dark mode */
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
