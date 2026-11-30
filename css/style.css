@@ -360,3 +360,113 @@ h3 {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
 }
+
+/* ==========================================================================
+   Projects section
+   ========================================================================== */
+/* Grid: responsive columns without media queries */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+/* Hover effect: lift card */
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* Placeholder thumbnail with gradient background */
+.project-thumb {
+  display: grid;
+  place-items: center;
+  height: 160px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: filter var(--transition);
+}
+
+/* Hover effect: brighten the thumbnail */
+.project-card:hover .project-thumb {
+  filter: brightness(1.12);
+}
+
+.thumb-blue {
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+}
+.thumb-green {
+  background: linear-gradient(135deg, #059669, #34d399);
+}
+.thumb-purple {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+.thumb-orange {
+  background: linear-gradient(135deg, #ea580c, #fb923c);
+}
+
+/* Flexbox column so links always stick to the card bottom */
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.project-title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.project-description {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-tags li {
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--color-bg-alt);
+  border-radius: 999px;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: auto;
+}
+
+.project-links a {
+  font-weight: 600;
+  color: var(--color-primary);
+  transition: color var(--transition);
+}
+
+/* Hover effect: underline and darker link color */
+.project-links a:hover,
+.project-links a:focus-visible {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
