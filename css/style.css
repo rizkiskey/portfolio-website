@@ -470,3 +470,102 @@ h3 {
   color: var(--color-primary-hover);
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   Contact section
+   ========================================================================== */
+.contact-intro {
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Grid: responsive contact cards without media queries */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* Hover effect only for clickable cards */
+a.contact-card:hover,
+a.contact-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.contact-value {
+  font-weight: 500;
+  /* Prevent long emails and URLs from overflowing the card */
+  overflow-wrap: anywhere;
+}
+
+.contact-cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+/* Flexbox: copyright on the left, links on the right */
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+
+/* Hover effect: highlight footer links */
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--color-primary);
+}
