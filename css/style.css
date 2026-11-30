@@ -144,3 +144,88 @@ h3 {
 .nav-link:focus-visible::after {
   width: 100%;
 }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+/* Hover effect: slight lift */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-outline {
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Hero section
+   ========================================================================== */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--header-height));
+  text-align: center;
+  background-color: var(--color-bg-alt);
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.hero-greeting {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.hero-title {
+  margin-block: 0.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.hero-role {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.hero-description {
+  margin-block: 1.5rem 2rem;
+  color: var(--color-text-muted);
+}
+
+/* Flexbox: buttons side by side, wrap on narrow screens */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
