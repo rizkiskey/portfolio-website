@@ -229,3 +229,67 @@ h3 {
   justify-content: center;
   gap: 1rem;
 }
+
+/* ==========================================================================
+   Shared section styles
+   ========================================================================== */
+.section {
+  padding-block: 5rem;
+}
+
+.section-title {
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  text-align: center;
+}
+
+/* Short accent line under every section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.75rem auto 0;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   About section
+   ========================================================================== */
+/* Grid: avatar column and text column */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-avatar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  font-size: 4rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+}
+
+.about-content p {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+.about-facts {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--color-bg-alt);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
