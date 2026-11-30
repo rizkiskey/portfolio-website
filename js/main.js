@@ -35,3 +35,51 @@ mobileQuery.addEventListener("change", (event) => {
     setMenuOpen(false);
   }
 });
+
+// ==========================================================================
+// Active nav link (scroll spy)
+// ==========================================================================
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".nav-link");
+
+// Highlight the nav link that matches the given section id
+function setActiveLink(sectionId) {
+  navLinks.forEach((link) => {
+    const isActive = link.getAttribute("href") === `#${sectionId}`;
+    link.classList.toggle("is-active", isActive);
+
+    if (isActive) {
+      link.setAttribute("aria-current", "true");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+// A section counts as "current" when it crosses a thin band near the top
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setActiveLink(entry.target.id);
+      }
+    });
+  },
+  { rootMargin: "-35% 0px -60% 0px" },
+);
+
+sections.forEach((section) => sectionObserver.observe(section));
+
+// Edge case: at the very bottom of the page, always highlight the last section
+window.addEventListener(
+  "scroll",
+  () => {
+    const reachedBottom =
+      window.innerHeight + window.scrollY >= document.body.offsetHeight - 2;
+
+    if (reachedBottom) {
+      setActiveLink("contact");
+    }
+  },
+  { passive: true },
+);

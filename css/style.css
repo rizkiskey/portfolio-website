@@ -726,3 +726,14 @@ a.contact-card:focus-visible {
     scroll-behavior: smooth;
   }
 }
+
+/* ==========================================================================
+   Active nav link
+   ========================================================================== */
+.nav-link.is-active {
+  color: var(--color-primary);
+}
+
+.nav-link.is-active::after {
+  width: 100%;
+}
