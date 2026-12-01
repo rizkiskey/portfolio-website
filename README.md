@@ -30,7 +30,7 @@ A responsive personal portfolio website built with semantic HTML, CSS Flexbox, a
 
 - HTML5
 - CSS3 (custom properties, Flexbox, Grid, media queries)
-- Vanilla JavaScript (mobile menu, scroll spy, pagination, theme toggle)
+- Vanilla JavaScript (mobile menu, scroll spy, pagination, project tabs, theme toggle)
 
 ## Project Structure
 
