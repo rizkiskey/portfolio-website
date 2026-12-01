@@ -812,3 +812,20 @@ a.contact-card:focus-visible {
 :root[data-theme="dark"] .icon-moon {
   display: none;
 }
+
+/* ==========================================================================
+   Skills: technologies and tools subgroups
+   ========================================================================== */
+.skill-subtitle {
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Space between the Technologies list and the Tools subtitle */
+.skill-list + .skill-subtitle {
+  margin-top: 1.5rem;
+}
