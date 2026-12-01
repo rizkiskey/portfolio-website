@@ -829,3 +829,44 @@ a.contact-card:focus-visible {
 .skill-list + .skill-subtitle {
   margin-top: 1.5rem;
 }
+
+/* ==========================================================================
+   Project categories
+   ========================================================================== */
+/* Space between category blocks */
+.project-category + .project-category {
+  margin-top: 4rem;
+}
+
+.project-category-header {
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--color-primary);
+}
+
+.project-category-title {
+  font-size: 1.5rem;
+}
+
+.project-category-desc {
+  color: var(--color-text-muted);
+}
+
+/* Inline code inside project descriptions */
+.project-description code {
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
+  background-color: var(--color-bg-alt);
+  border-radius: 4px;
+}
+
+/* Extra thumbnail gradients */
+.thumb-teal {
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
+}
+.thumb-pink {
+  background: linear-gradient(135deg, #db2777, #f472b6);
+}
+.thumb-indigo {
+  background: linear-gradient(135deg, #4338ca, #818cf8);
+}

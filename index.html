@@ -290,129 +290,332 @@
         <div class="container">
           <h2 class="section-title">Projects</h2>
 
-          <div class="projects-grid">
-            <article class="project-card">
-              <!-- Placeholder thumbnail, replace with a real screenshot later -->
-              <div class="project-thumb thumb-blue" aria-hidden="true">
-                Todo App
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Todo List App</h3>
-                <p class="project-description">
-                  A task manager where users can add, edit, delete, and mark
-                  tasks as done. Data is saved in the browser with localStorage.
-                </p>
-                <ul class="project-tags">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/your-username/todo-app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >GitHub</a
-                  >
-                  <a
-                    href="https://your-username.github.io/todo-app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
-                </div>
-              </div>
-            </article>
+          <!-- Backend projects -->
+          <div class="project-category" data-per-page="3">
+            <div class="project-category-header">
+              <h3 class="project-category-title">Backend</h3>
+              <p class="project-category-desc">
+                APIs and server-side applications.
+              </p>
+            </div>
 
-            <article class="project-card">
-              <div class="project-thumb thumb-green" aria-hidden="true">
-                REST API
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Todo REST API</h3>
-                <p class="project-description">
-                  A RESTful API with full CRUD endpoints, proper HTTP status
-                  codes, and clear error handling.
-                </p>
-                <ul class="project-tags">
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>REST API</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/your-username/todo-rest-api"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >GitHub</a
-                  >
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="project-thumb thumb-green" aria-hidden="true">
+                  Todo API
                 </div>
-              </div>
-            </article>
+                <div class="project-body">
+                  <h4 class="project-title">Todo REST API</h4>
+                  <p class="project-description">
+                    A RESTful API for a todo list with full CRUD endpoints,
+                    proper HTTP status codes, and clear error handling.
+                  </p>
+                  <ul class="project-tags">
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>REST API</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/todo-rest-api"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
 
-            <article class="project-card">
-              <div class="project-thumb thumb-purple" aria-hidden="true">
-                Dashboard
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Admin Dashboard</h3>
-                <p class="project-description">
-                  A responsive admin dashboard with a sidebar, statistics cards,
-                  and a user table built with reusable components.
-                </p>
-                <ul class="project-tags">
-                  <li>React</li>
-                  <li>CSS</li>
-                  <li>Responsive</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/your-username/admin-dashboard"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >GitHub</a
-                  >
-                  <a
-                    href="https://your-username.github.io/admin-dashboard"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
+              <article class="project-card">
+                <div class="project-thumb thumb-blue" aria-hidden="true">
+                  Books API
                 </div>
-              </div>
-            </article>
+                <div class="project-body">
+                  <h4 class="project-title">Books REST API</h4>
+                  <p class="project-description">
+                    An API to manage a book collection with GET, POST, PUT, and
+                    DELETE endpoints under <code>/books</code>.
+                  </p>
+                  <!-- Adjust the tags to the stack you actually used -->
+                  <ul class="project-tags">
+                    <li>REST API</li>
+                    <li>CRUD</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/books-rest-api"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
 
-            <article class="project-card">
-              <div class="project-thumb thumb-orange" aria-hidden="true">
-                Login
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">Login Page</h3>
-                <p class="project-description">
-                  A responsive login page with client-side form validation and
-                  clear feedback messages for the user.
-                </p>
-                <ul class="project-tags">
-                  <li>HTML</li>
-                  <li>CSS</li>
-                  <li>JavaScript</li>
-                </ul>
-                <div class="project-links">
-                  <a
-                    href="https://github.com/your-username/login-page"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >GitHub</a
-                  >
-                  <a
-                    href="https://your-username.github.io/login-page"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
+              <article class="project-card">
+                <div class="project-thumb thumb-teal" aria-hidden="true">
+                  Product API
                 </div>
-              </div>
-            </article>
+                <div class="project-body">
+                  <h4 class="project-title">Product Management API</h4>
+                  <p class="project-description">
+                    A CRUD API for products with id, name, price, stock,
+                    category, and description fields.
+                  </p>
+                  <!-- Adjust the tags to the stack you actually used -->
+                  <ul class="project-tags">
+                    <li>REST API</li>
+                    <li>CRUD</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/product-api"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-thumb thumb-purple" aria-hidden="true">
+                  Register API
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">User Registration API</h4>
+                  <p class="project-description">
+                    A registration system with email validation, password rules,
+                    unique emails, password hashing, and database storage.
+                  </p>
+                  <ul class="project-tags">
+                    <li>Node.js</li>
+                    <li>Express</li>
+                    <li>Authentication</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/user-registration-api"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <nav
+              class="pagination"
+              aria-label="Backend projects pagination"
+            ></nav>
+          </div>
+
+          <!-- AI projects -->
+          <div class="project-category" data-per-page="3">
+            <div class="project-category-header">
+              <h3 class="project-category-title">AI</h3>
+              <p class="project-category-desc">
+                Data processing and AI-related projects.
+              </p>
+            </div>
+
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="project-thumb thumb-indigo" aria-hidden="true">
+                  Data CLI
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">CLI Data Processor</h4>
+                  <p class="project-description">
+                    A command-line tool that reads CSV and JSON datasets, then
+                    cleans, validates, and processes the data.
+                  </p>
+                  <ul class="project-tags">
+                    <li>Python</li>
+                    <li>Pandas</li>
+                    <li>NumPy</li>
+                    <li>CLI</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/cli-data-processor"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Add new AI projects here as more <article class="project-card"> blocks -->
+            </div>
+
+            <nav class="pagination" aria-label="AI projects pagination"></nav>
+          </div>
+
+          <!-- Frontend projects -->
+          <div class="project-category" data-per-page="3">
+            <div class="project-category-header">
+              <h3 class="project-category-title">Frontend</h3>
+              <p class="project-category-desc">
+                Responsive user interfaces and web apps.
+              </p>
+            </div>
+
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="project-thumb thumb-blue" aria-hidden="true">
+                  Todo App
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">Todo List App</h4>
+                  <p class="project-description">
+                    A task manager to add, edit, delete, and complete tasks,
+                    with data saved in the browser using localStorage.
+                  </p>
+                  <ul class="project-tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/todo-app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                    <a
+                      href="https://your-username.github.io/todo-app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-thumb thumb-orange" aria-hidden="true">
+                  Dashboard
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">Admin Dashboard</h4>
+                  <p class="project-description">
+                    A responsive admin dashboard with a sidebar, navbar,
+                    statistics cards, and a user table.
+                  </p>
+                  <ul class="project-tags">
+                    <li>React</li>
+                    <li>CSS</li>
+                    <li>Responsive</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/admin-dashboard"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                    <a
+                      href="https://your-username.github.io/admin-dashboard"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-thumb thumb-pink" aria-hidden="true">
+                  Login
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">Login Page</h4>
+                  <p class="project-description">
+                    A responsive login page with client-side form validation and
+                    clear feedback messages.
+                  </p>
+                  <ul class="project-tags">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/login-page"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                    <a
+                      href="https://your-username.github.io/login-page"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Live Demo</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-thumb thumb-purple" aria-hidden="true">
+                  Register
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">Registration Form</h4>
+                  <p class="project-description">
+                    A registration form with field validation, password
+                    confirmation, and success and error messages.
+                  </p>
+                  <ul class="project-tags">
+                    <li>React</li>
+                    <li>Form Validation</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/registration-form"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-thumb thumb-teal" aria-hidden="true">
+                  Catalog
+                </div>
+                <div class="project-body">
+                  <h4 class="project-title">Product Catalog</h4>
+                  <p class="project-description">
+                    A product catalog page with name search, category filter,
+                    price sorting, and pagination.
+                  </p>
+                  <!-- Adjust the tags to the stack you actually used -->
+                  <ul class="project-tags">
+                    <li>JavaScript</li>
+                    <li>Search &amp; Filter</li>
+                  </ul>
+                  <div class="project-links">
+                    <a
+                      href="https://github.com/your-username/product-catalog"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <nav
+              class="pagination"
+              aria-label="Frontend projects pagination"
+            ></nav>
           </div>
         </div>
       </section>
