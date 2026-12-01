@@ -12,7 +12,7 @@ A responsive personal portfolio website built with semantic HTML, CSS Flexbox, a
 - Smooth scrolling navigation with an active link indicator
 - Hover effects on links, buttons, and cards
 - Skills grouped into Backend, AI, and Frontend, each with its tools
-- Projects grouped into Backend, AI, and Frontend, each with its own pagination
+- Projects organized into Backend, AI, and Frontend tabs, each with its own pagination
 - Dark mode that follows the system theme and remembers the user's choice
 - Accessible navigation: ARIA attributes, keyboard support, and reduced motion support
 
@@ -22,7 +22,7 @@ A responsive personal portfolio website built with semantic HTML, CSS Flexbox, a
 2. Hero
 3. About me
 4. Skills (Backend, AI, Frontend)
-5. Projects (Backend, AI, Frontend)
+5. Projects (Backend, AI, and Frontend tabs)
 6. Contact
 7. Footer
 
