@@ -280,11 +280,56 @@
       <section class="section" id="projects">
         <div class="container">
           <h2 class="section-title">Projects</h2>
+          <!-- Category tabs -->
+          <div
+            class="project-tabs"
+            role="tablist"
+            aria-label="Project categories"
+          >
+            <button
+              class="project-tab"
+              id="tab-backend"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-backend"
+            >
+              Backend
+            </button>
+            <button
+              class="project-tab"
+              id="tab-ai"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-ai"
+              tabindex="-1"
+            >
+              AI
+            </button>
+            <button
+              class="project-tab"
+              id="tab-frontend"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-frontend"
+              tabindex="-1"
+            >
+              Frontend
+            </button>
+          </div>
 
           <!-- Backend projects -->
-          <div class="project-category" data-per-page="3">
+          <div
+            class="project-category"
+            id="panel-backend"
+            role="tabpanel"
+            aria-labelledby="tab-backend"
+            data-per-page="3"
+          >
             <div class="project-category-header">
-              <h3 class="project-category-title">Backend</h3>
+              <h3 class="project-category-title visually-hidden">Backend</h3>
               <p class="project-category-desc">
                 APIs and server-side applications.
               </p>
@@ -403,9 +448,16 @@
           </div>
 
           <!-- AI projects -->
-          <div class="project-category" data-per-page="3">
+          <div
+            class="project-category"
+            id="panel-ai"
+            role="tabpanel"
+            aria-labelledby="tab-ai"
+            data-per-page="3"
+            hidden
+          >
             <div class="project-category-header">
-              <h3 class="project-category-title">AI</h3>
+              <h3 class="project-category-title visually-hidden">AI</h3>
               <p class="project-category-desc">
                 Data processing and AI-related projects.
               </p>
@@ -446,9 +498,16 @@
           </div>
 
           <!-- Frontend projects -->
-          <div class="project-category" data-per-page="3">
+          <div
+            class="project-category"
+            id="panel-frontend"
+            role="tabpanel"
+            aria-labelledby="tab-frontend"
+            data-per-page="3"
+            hidden
+          >
             <div class="project-category-header">
-              <h3 class="project-category-title">Frontend</h3>
+              <h3 class="project-category-title visually-hidden">Frontend</h3>
               <p class="project-category-desc">
                 Responsive user interfaces and web apps.
               </p>

@@ -214,3 +214,49 @@ function initCategoryPagination(category) {
 }
 
 document.querySelectorAll(".project-category").forEach(initCategoryPagination);
+
+// ==========================================================================
+// Project category tabs
+// ==========================================================================
+const projectTabs = Array.from(document.querySelectorAll(".project-tab"));
+
+// Show the panel that belongs to the selected tab and hide the others
+function selectProjectTab(selectedTab, shouldFocus) {
+  projectTabs.forEach((tab) => {
+    const isSelected = tab === selectedTab;
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+
+    tab.setAttribute("aria-selected", String(isSelected));
+    // Roving tabindex: only the selected tab is reachable with the Tab key
+    tab.tabIndex = isSelected ? 0 : -1;
+    panel.hidden = !isSelected;
+  });
+
+  if (shouldFocus) {
+    selectedTab.focus();
+  }
+}
+
+projectTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectProjectTab(tab, false));
+
+  // Keyboard support: arrow keys, Home, and End move between tabs
+  tab.addEventListener("keydown", (event) => {
+    let nextIndex = null;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % projectTabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + projectTabs.length) % projectTabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = projectTabs.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      selectProjectTab(projectTabs[nextIndex], true);
+    }
+  });
+});
