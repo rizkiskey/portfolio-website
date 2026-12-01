@@ -135,9 +135,62 @@ window
   });
 
 // ==========================================================================
-// Projects pagination (one independent pager per category)
+// Projects: render cards from data, search, and paginate each category
 // ==========================================================================
-const DEFAULT_PROJECTS_PER_PAGE = 3;
+const DEFAULT_PROJECTS_PER_PAGE = 6;
+
+// Create an element with an optional class name and text
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (text) {
+    element.textContent = text;
+  }
+  return element;
+}
+
+// Create a link that opens in a new tab
+function createProjectLink(label, url) {
+  const link = createElement("a", "", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+// Build one project card from a project object
+function createProjectCard(project) {
+  const card = createElement("article", "project-card");
+
+  const thumb = createElement(
+    "div",
+    `project-thumb thumb-${project.thumb}`,
+    project.label,
+  );
+  thumb.setAttribute("aria-hidden", "true");
+
+  const body = createElement("div", "project-body");
+  body.append(
+    createElement("h4", "project-title", project.title),
+    createElement("p", "project-description", project.description),
+  );
+
+  const tags = createElement("ul", "project-tags");
+  project.tags.forEach((tag) => tags.append(createElement("li", "", tag)));
+  body.append(tags);
+
+  const links = createElement("div", "project-links");
+  links.append(createProjectLink("GitHub", project.github));
+  if (project.demo) {
+    links.append(createProjectLink("Live Demo", project.demo));
+  }
+  body.append(links);
+
+  card.append(thumb, body);
+  return card;
+}
 
 // Create a pagination button with a label and a click handler
 function createPageButton(label, ariaLabel, onClick) {
@@ -150,70 +203,128 @@ function createPageButton(label, ariaLabel, onClick) {
   return button;
 }
 
-// Set up pagination for a single project category block
-function initCategoryPagination(category) {
-  const cards = Array.from(category.querySelectorAll(".project-card"));
-  const nav = category.querySelector(".pagination");
-  const perPage = Number(category.dataset.perPage) || DEFAULT_PROJECTS_PER_PAGE;
-  const totalPages = Math.ceil(cards.length / perPage);
-  let currentPage = 1;
+// Build the page numbers to show: first, last, and the current page with its
+// neighbors. Skipped ranges become "…" so the pager stays short.
+function getPageItems(currentPage, totalPages) {
+  const visible = new Set([
+    1,
+    totalPages,
+    currentPage - 1,
+    currentPage,
+    currentPage + 1,
+  ]);
+  const pages = [...visible]
+    .filter((page) => page >= 1 && page <= totalPages)
+    .sort((a, b) => a - b);
 
-  // One page or less: no pager needed
+  const items = [];
+  pages.forEach((page, index) => {
+    const previous = pages[index - 1];
+
+    if (previous !== undefined) {
+      if (page - previous === 2) {
+        // A single skipped page is shown instead of an ellipsis
+        items.push(previous + 1);
+      } else if (page - previous > 2) {
+        items.push("…");
+      }
+    }
+
+    items.push(page);
+  });
+
+  return items;
+}
+
+// Draw the pager buttons for the current state
+function renderPagination(nav, currentPage, totalPages, onChange) {
+  nav.replaceChildren();
+  nav.hidden = totalPages <= 1;
+
   if (totalPages <= 1) {
-    nav.hidden = true;
     return;
   }
 
-  // Show only the cards that belong to the current page
-  function showCards() {
-    const start = (currentPage - 1) * perPage;
-    const end = start + perPage;
-    cards.forEach((card, index) => {
-      card.hidden = index < start || index >= end;
-    });
-  }
+  const prev = createPageButton("‹", "Previous page", () =>
+    onChange(currentPage - 1),
+  );
+  prev.disabled = currentPage === 1;
+  nav.append(prev);
 
-  // Rebuild the buttons so the active and disabled states stay correct
-  function renderButtons() {
-    nav.replaceChildren();
-
-    const prev = createPageButton("Prev", "Previous page", () =>
-      goToPage(currentPage - 1),
-    );
-    prev.disabled = currentPage === 1;
-    nav.append(prev);
-
-    for (let page = 1; page <= totalPages; page++) {
-      const pageButton = createPageButton(String(page), `Page ${page}`, () =>
-        goToPage(page),
-      );
-      if (page === currentPage) {
-        pageButton.setAttribute("aria-current", "page");
-      }
-      nav.append(pageButton);
+  getPageItems(currentPage, totalPages).forEach((item) => {
+    if (item === "…") {
+      const ellipsis = createElement("span", "pagination-ellipsis", "…");
+      ellipsis.setAttribute("aria-hidden", "true");
+      nav.append(ellipsis);
+      return;
     }
 
-    const next = createPageButton("Next", "Next page", () =>
-      goToPage(currentPage + 1),
+    const pageButton = createPageButton(String(item), `Page ${item}`, () =>
+      onChange(item),
     );
-    next.disabled = currentPage === totalPages;
-    nav.append(next);
-  }
+    if (item === currentPage) {
+      pageButton.setAttribute("aria-current", "page");
+    }
+    nav.append(pageButton);
+  });
 
-  // Change page, then keep the category in view since the height may change
-  function goToPage(page) {
-    currentPage = Math.min(Math.max(page, 1), totalPages);
-    showCards();
-    renderButtons();
-    category.scrollIntoView({ block: "start" });
-  }
-
-  // Initial render without scrolling
-  showCards();
-  renderButtons();
+  const next = createPageButton("›", "Next page", () =>
+    onChange(currentPage + 1),
+  );
+  next.disabled = currentPage === totalPages;
+  nav.append(next);
 }
 
-document.querySelectorAll(".project-category").forEach(initCategoryPagination);
+// Set up one category panel: render its cards, search, and pager
+function initProjectCategory(panel) {
+  const grid = panel.querySelector(".projects-grid");
+  const nav = panel.querySelector(".pagination");
+  const searchInput = panel.querySelector(".project-search");
+  const emptyMessage = panel.querySelector(".project-empty");
+  const perPage = Number(panel.dataset.perPage) || DEFAULT_PROJECTS_PER_PAGE;
+  const allProjects = PROJECTS.filter(
+    (project) => project.category === panel.dataset.category,
+  );
+  let visibleProjects = allProjects;
+  let currentPage = 1;
+
+  // Render the cards of the current page and refresh the pager
+  function render() {
+    const totalPages = Math.ceil(visibleProjects.length / perPage);
+    const start = (currentPage - 1) * perPage;
+
+    grid.replaceChildren(
+      ...visibleProjects.slice(start, start + perPage).map(createProjectCard),
+    );
+    emptyMessage.hidden = visibleProjects.length > 0;
+    renderPagination(nav, currentPage, totalPages, goToPage);
+  }
+
+  // Change page, then keep the panel in view since the height may change
+  function goToPage(page) {
+    currentPage = page;
+    render();
+    panel.scrollIntoView({ block: "start" });
+  }
+
+  // Filter by title, description, or tags while typing
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+
+    visibleProjects = allProjects.filter((project) =>
+      [project.title, project.description, ...project.tags]
+        .join(" ")
+        .toLowerCase()
+        .includes(query),
+    );
+    currentPage = 1;
+    render();
+  });
+
+  render();
+}
+
+document.querySelectorAll(".project-category").forEach(initProjectCategory);
 
 // ==========================================================================
 // Project category tabs
