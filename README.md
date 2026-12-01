@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-A responsive personal portfolio website built with semantic HTML, CSS Flexbox, and CSS Grid.
+A responsive personal portfolio website built with semantic HTML, CSS Flexbox, and CSS Grid. It showcases my background, skills, and projects as an AI Fullstack Engineer.
 
 ## Features
 
