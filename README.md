@@ -2,7 +2,7 @@
 
 A responsive personal portfolio website built with semantic HTML, CSS Flexbox, and CSS Grid. It showcases my background, skills, and projects as an AI Fullstack Engineer, combining AI engineering with full stack development.
 
-**Live demo:** https://rizkilabs.github.io/portfolio-website/
+**Live demo:** https://rizkiskey.github.io/portfolio-website/
 
 ## Features
 
@@ -50,7 +50,7 @@ portfolio-website/
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/rizkilabs/portfolio-website.git
+   git clone https://github.com/rizkiskey/portfolio-website.git
    ```
 2. Open the folder:
    ```bash
@@ -73,5 +73,5 @@ This site is deployed with GitHub Pages from the `main` branch.
 **Mochamad Rizki**
 
 - Email: rizkiskey@gmail.com
-- GitHub: https://github.com/rizkilabs
+- GitHub: https://github.com/rizkiskey
 - LinkedIn: https://www.linkedin.com/in/rizkiskey
