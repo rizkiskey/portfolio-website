@@ -133,3 +133,84 @@ window
       applyTheme(event.matches ? "dark" : "light");
     }
   });
+
+// ==========================================================================
+// Projects pagination (one independent pager per category)
+// ==========================================================================
+const DEFAULT_PROJECTS_PER_PAGE = 3;
+
+// Create a pagination button with a label and a click handler
+function createPageButton(label, ariaLabel, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "pagination-btn";
+  button.textContent = label;
+  button.setAttribute("aria-label", ariaLabel);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+// Set up pagination for a single project category block
+function initCategoryPagination(category) {
+  const cards = Array.from(category.querySelectorAll(".project-card"));
+  const nav = category.querySelector(".pagination");
+  const perPage = Number(category.dataset.perPage) || DEFAULT_PROJECTS_PER_PAGE;
+  const totalPages = Math.ceil(cards.length / perPage);
+  let currentPage = 1;
+
+  // One page or less: no pager needed
+  if (totalPages <= 1) {
+    nav.hidden = true;
+    return;
+  }
+
+  // Show only the cards that belong to the current page
+  function showCards() {
+    const start = (currentPage - 1) * perPage;
+    const end = start + perPage;
+    cards.forEach((card, index) => {
+      card.hidden = index < start || index >= end;
+    });
+  }
+
+  // Rebuild the buttons so the active and disabled states stay correct
+  function renderButtons() {
+    nav.replaceChildren();
+
+    const prev = createPageButton("Prev", "Previous page", () =>
+      goToPage(currentPage - 1),
+    );
+    prev.disabled = currentPage === 1;
+    nav.append(prev);
+
+    for (let page = 1; page <= totalPages; page++) {
+      const pageButton = createPageButton(String(page), `Page ${page}`, () =>
+        goToPage(page),
+      );
+      if (page === currentPage) {
+        pageButton.setAttribute("aria-current", "page");
+      }
+      nav.append(pageButton);
+    }
+
+    const next = createPageButton("Next", "Next page", () =>
+      goToPage(currentPage + 1),
+    );
+    next.disabled = currentPage === totalPages;
+    nav.append(next);
+  }
+
+  // Change page, then keep the category in view since the height may change
+  function goToPage(page) {
+    currentPage = Math.min(Math.max(page, 1), totalPages);
+    showCards();
+    renderButtons();
+    category.scrollIntoView({ block: "start" });
+  }
+
+  // Initial render without scrolling
+  showCards();
+  renderButtons();
+}
+
+document.querySelectorAll(".project-category").forEach(initCategoryPagination);
